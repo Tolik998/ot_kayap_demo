@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #fafafa;
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ff5a1f;
+  color: #0a0a0a;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply relative py-20 sm:py-28;
+  }
+
+  .kicker {
+    @apply mb-3 inline-flex items-center gap-2 font-cond text-sm font-bold uppercase tracking-[0.25em] text-fire;
+  }
+
+  /* Heavy poster heading. */
+  .heading {
+    @apply font-poster uppercase leading-[0.92] tracking-tight text-bone;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-fire px-6 py-3.5 font-cond text-sm font-bold uppercase tracking-[0.12em] text-coal-950 transition-all duration-150 hover:bg-fire-light hover:shadow-fire active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border-2 border-bone/25 bg-transparent px-6 py-3.5 font-cond text-sm font-bold uppercase tracking-[0.12em] text-bone transition-all duration-150 hover:border-fire hover:text-fire;
+  }
+
+  .card-surface {
+    @apply rounded-sm border border-bone/10 bg-coal-800;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-sm border border-bone/15 bg-coal-800/80 px-4 py-2 backdrop-blur;
+  }
+
+  .badge-hit {
+    @apply inline-flex items-center gap-1 rounded-sm bg-ember px-2.5 py-1 font-cond text-[11px] font-bold uppercase tracking-wider text-coal-950;
+  }
+
+  .badge-halal {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-fire bg-fire/15 px-3 py-1 font-cond text-xs font-bold uppercase tracking-[0.2em] text-fire;
+  }
+
+  .price-row {
+    @apply flex items-center justify-between gap-4 border-b border-bone/[0.08] py-3;
+  }
+
+  .tab-pill {
+    @apply shrink-0 whitespace-nowrap rounded-sm border-2 px-4 py-2 font-cond text-sm font-bold uppercase tracking-wide transition-all duration-150;
+  }
+
+  .label-tag {
+    @apply font-cond text-xs font-bold uppercase tracking-[0.2em];
+  }
+}
+
+/* Concrete / metal texture for section backgrounds. */
+.bg-concrete {
+  background-color: #121212;
+  background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(255, 90, 31, 0.08),
+      transparent 38%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Diagonal slash divider between sections. */
+.slash-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+}
+.slash-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+}
+
+/* Fire-gradient text. */
+.text-fire-grad {
+  background: linear-gradient(180deg, #ffc83d 0%, #ff5a1f 55%, #e8420c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Outlined poster text for stacked headlines. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(250, 250, 250, 0.85);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
